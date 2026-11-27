@@ -1,0 +1,128 @@
+/* ============================================================
+   Surface UI — Button System
+   ============================================================ */
+
+.su-btn {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--su-space-2, 8px);
+  font-family: var(--su-font-body);
+  font-weight: var(--su-weight-bold, 700);
+  font-size: var(--su-text-sm, 0.875rem);
+  line-height: 1;
+  border-radius: var(--su-radius-pill, 999px);
+  border: 1px solid transparent;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+  user-select: none;
+  min-height: var(--su-control-md, 42px);
+  padding: var(--su-space-2, 8px) var(--su-space-6, 24px);
+  transition: transform var(--su-motion-duration-instant, 120ms) var(--su-motion-ease-standard),
+              background-color var(--su-motion-duration-feedback, 160ms) var(--su-motion-ease-standard),
+              box-shadow var(--su-motion-duration-feedback, 160ms) var(--su-motion-ease-standard),
+              border-color var(--su-motion-duration-feedback, 160ms) var(--su-motion-ease-standard),
+              color var(--su-motion-duration-feedback, 160ms) var(--su-motion-ease-standard);
+}
+
+.su-btn:where(:not(:disabled):not([aria-disabled="true"])):hover {
+  transform: scale(1.02);
+}
+
+.su-btn:where(:not(:disabled):not([aria-disabled="true"])):active {
+  transform: scale(0.97);
+}
+
+.su-btn[data-press-intensity="subtle"]:hover:not(:disabled) { transform: scale(1.01); }
+.su-btn[data-press-intensity="subtle"]:active:not(:disabled) { transform: scale(0.985); }
+.su-btn[data-press-intensity="expressive"]:active:not(:disabled) { transform: scale(0.94); }
+
+.su-btn:focus-visible {
+  outline: var(--su-focus-ring-width) solid var(--su-focus-ring-color);
+  outline-offset: var(--su-focus-ring-offset);
+  box-shadow: var(--su-focus-ring-shadow);
+}
+
+.su-btn-primary {
+  background-color: var(--su-btn-primary-bg, var(--su-action-primary));
+  color: var(--su-btn-primary-text);
+  box-shadow: 0 1px 3px rgba(37, 99, 235, 0.2);
+}
+.su-btn-primary:hover:not(:disabled) {
+  background-color: var(--su-action-primary-hover);
+}
+.su-btn-primary:active:not(:disabled) {
+  background-color: var(--su-action-primary-active);
+}
+
+.su-btn-secondary {
+  background: var(--su-bg-subtle);
+  color: var(--su-text-primary);
+  border-color: var(--su-border-default);
+}
+.su-btn-secondary:hover:not(:disabled) {
+  background: var(--su-border-default);
+}
+
+.su-btn-ghost {
+  background: transparent;
+  color: var(--su-text-secondary);
+}
+.su-btn-ghost:hover:not(:disabled) {
+  background: rgba(15, 23, 42, 0.05);
+  color: var(--su-text-primary);
+}
+
+.su-btn-destructive,
+.su-btn-danger {
+  background: var(--su-action-danger);
+  color: var(--su-white);
+}
+.su-btn-destructive:hover:not(:disabled),
+.su-btn-danger:hover:not(:disabled) {
+  background: var(--su-action-danger-hover);
+}
+
+.su-btn-icon {
+  width: var(--su-touch-desktop, 36px);
+  height: var(--su-touch-desktop, 36px);
+  min-width: var(--su-touch-desktop, 36px);
+  min-height: var(--su-touch-desktop, 36px);
+  padding: 0;
+  border-radius: 50%;
+}
+
+.su-btn-xs { min-height: 28px; padding: 4px 10px; font-size: var(--su-text-xs); }
+.su-btn-sm { min-height: var(--su-control-sm, 36px); padding: 4px 16px; font-size: var(--su-text-xs); }
+.su-btn-md { min-height: var(--su-control-md, 42px); padding: 8px 24px; font-size: var(--su-text-sm); }
+.su-btn-lg { min-height: var(--su-control-lg, 48px); padding: 12px 32px; font-size: var(--su-text-base); }
+
+.su-btn:disabled,
+.su-btn[aria-disabled="true"] {
+  opacity: var(--su-opacity-disabled, 0.48);
+  cursor: not-allowed;
+  transform: none;
+}
+
+.su-btn[aria-busy="true"] {
+  cursor: progress;
+  opacity: 0.85;
+}
+
+.su-btn[aria-pressed="true"] {
+  border-color: var(--su-border-selected);
+  box-shadow: inset 0 0 0 1px var(--su-border-selected);
+}
+
+@media (pointer: coarse) {
+  .su-btn { min-height: var(--su-touch-mobile, 44px); }
+  .su-btn-icon {
+    width: var(--su-touch-mobile, 44px);
+    height: var(--su-touch-mobile, 44px);
+    min-width: var(--su-touch-mobile, 44px);
+    min-height: var(--su-touch-mobile, 44px);
+  }
+}

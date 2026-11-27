@@ -1,0 +1,65 @@
+/* ============================================================
+   Surface UI — Capsule Choice & Segmented Control
+   Dynamic-width sliding indicator (no hardcoded pill widths).
+   ============================================================ */
+
+.su-segmented {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 4px;
+  border-radius: var(--su-radius-pill, 999px);
+  background: var(--su-bg-subtle);
+  border: 1px solid var(--su-border-default);
+  user-select: none;
+  touch-action: pan-y;
+}
+
+.su-segmented__indicator {
+  position: absolute;
+  top: 4px;
+  left: 0;
+  height: calc(100% - 8px);
+  border-radius: var(--su-radius-pill, 999px);
+  background: var(--su-surface-primary);
+  box-shadow: var(--su-elevation-1);
+  pointer-events: none;
+  z-index: 0;
+  transition: transform 280ms var(--su-motion-ease-decelerate, cubic-bezier(0.16, 1, 0.3, 1)),
+              width 280ms var(--su-motion-ease-decelerate, cubic-bezier(0.16, 1, 0.3, 1));
+}
+
+.su-segmented__option {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 6px 16px;
+  border: 0;
+  border-radius: var(--su-radius-pill, 999px);
+  background: transparent;
+  color: var(--su-text-secondary);
+  font-family: inherit;
+  font-size: var(--su-text-sm, 0.875rem);
+  font-weight: var(--su-weight-semibold, 600);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 180ms ease;
+}
+
+.su-segmented__option[aria-checked="true"],
+.su-segmented__option[aria-pressed="true"] {
+  color: var(--su-text-primary);
+}
+
+.su-segmented__option:focus-visible {
+  outline: var(--su-focus-ring-width) solid var(--su-focus-ring-color);
+  outline-offset: 1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .su-segmented__indicator { transition: none; }
+}

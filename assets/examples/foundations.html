@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Foundations — Continuous Corners, Capsules &amp; Acrylic</title>
+  <link rel="stylesheet" href="../core/tokens.css">
+  <link rel="stylesheet" href="../components/continuous-corners/continuous-corners.css">
+  <link rel="stylesheet" href="../components/capsule/capsule.css">
+  <link rel="stylesheet" href="../components/acrylic/acrylic.css">
+  <link rel="stylesheet" href="../components/button/button.css">
+  <style>
+    body { margin: 0; font-family: var(--su-font-body); background: linear-gradient(135deg, #e0f2fe, #f8fafc); padding: 28px; display: grid; gap: 20px; max-width: 760px; }
+    .box { padding: 20px; }
+  </style>
+</head>
+<body>
+  <section class="su-card su-surface-solid box">
+    <h2 style="margin-top:0">Buttons &amp; Capsules</h2>
+    <div class="su-capsule-row">
+      <button type="button" class="su-btn su-btn-primary">Primary</button>
+      <button type="button" class="su-btn su-btn-secondary">Secondary</button>
+      <button type="button" class="su-btn su-btn-ghost">Ghost</button>
+      <button type="button" class="su-btn su-btn-danger">Danger</button>
+      <button type="button" class="su-filter-capsule is-active" aria-pressed="true">Filter Active</button>
+      <span class="su-tag">Tag</span>
+    </div>
+  </section>
+  <section class="su-card su-surface-acrylic box">
+    <h2 style="margin-top:0">Acrylic Floating Surface + Squircle</h2>
+    <p>Uses <code>corner-shape: squircle</code> where supported, falling back to <code>border-radius</code>.</p>
+    <div class="su-search-capsule"><input class="su-capsule-input" type="search" placeholder="Search capsule..."></div>
+  </section>
+</body>
+</html>

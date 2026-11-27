@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Toast &amp; Undo — Standalone Example</title>
+  <link rel="stylesheet" href="../core/tokens.css">
+  <link rel="stylesheet" href="../components/button/button.css">
+  <link rel="stylesheet" href="../components/toast/toast.css">
+  <style>body { margin: 0; font-family: var(--su-font-body); background: var(--su-bg-page); padding: 28px; display: flex; gap: 10px; flex-wrap: wrap; }</style>
+</head>
+<body>
+  <button type="button" class="su-btn su-btn-primary" onclick="SurfaceUI.Toast.success('Saved!')">Success</button>
+  <button type="button" class="su-btn su-btn-danger" onclick="SurfaceUI.Toast.error('Failed to sync')">Error</button>
+  <button type="button" class="su-btn su-btn-secondary" onclick="SurfaceUI.Toast.info('Archived', { onUndo: () => SurfaceUI.Toast.success('Restored!') })">With Undo</button>
+  <script src="../components/toast/toast.js"></script>
+</body>
+</html>

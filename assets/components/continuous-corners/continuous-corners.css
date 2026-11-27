@@ -1,0 +1,51 @@
+/* ============================================================
+   Surface UI — Continuous Corners (Squircle)
+   Opt-in continuous curvature for rectangular surfaces.
+   Excludes pills (.su-pill), circles (.su-circle), and active morph shells.
+   ============================================================ */
+
+.su-card,
+.su-panel,
+.su-dialog,
+.su-drawer,
+.su-menu,
+.su-input,
+.su-floating-surface,
+.su-media-frame,
+[data-su-squircle] {
+  border-radius: var(--su-radius-continuous-md, 16px);
+}
+
+.su-dialog,
+.su-panel-lg {
+  border-radius: var(--su-radius-continuous-2xl, 40px);
+}
+
+.su-drawer {
+  border-top-left-radius: var(--su-radius-continuous-xl, 32px);
+  border-top-right-radius: var(--su-radius-continuous-xl, 32px);
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+@supports (corner-shape: squircle) {
+  :where(
+    .su-card,
+    .su-panel,
+    .su-dialog,
+    .su-drawer,
+    .su-menu,
+    .su-input,
+    .su-floating-surface,
+    .su-media-frame,
+    [data-su-squircle]
+  ):not(.su-pill):not(.su-circle):not(.su-morph-shell):not(.surface-morph-surface) {
+    corner-shape: squircle;
+  }
+
+  .su-media-frame > img,
+  .su-media-frame > video,
+  [data-su-squircle-inherit] {
+    corner-shape: inherit;
+  }
+}

@@ -1,0 +1,217 @@
+/* ============================================================
+   Surface UI — Capsule Component System
+   Covers: Capsule Button, Icon Button, Input, Search, Filter,
+   Tag, Toggle, Segmented Control, Capsule Choice, Navigation Capsule.
+   ============================================================ */
+
+.su-capsule {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--su-space-2, 8px);
+  border-radius: var(--su-radius-pill, 999px);
+  box-sizing: border-box;
+  min-height: var(--su-control-sm, 36px);
+  padding: 0 var(--su-space-4, 16px);
+  font-family: var(--su-font-body);
+  font-size: var(--su-text-sm, 0.875rem);
+  font-weight: var(--su-weight-semibold, 600);
+  line-height: 1;
+  white-space: nowrap;
+  max-width: 100%;
+}
+
+.su-capsule__label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.su-capsule__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+}
+
+.su-capsule__icon svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* ── Capsule Icon Button ── */
+.su-capsule-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--su-touch-desktop, 36px);
+  height: var(--su-touch-desktop, 36px);
+  min-width: var(--su-touch-desktop, 36px);
+  min-height: var(--su-touch-desktop, 36px);
+  padding: 0;
+  border-radius: var(--su-radius-pill, 999px);
+  border: 1px solid var(--su-border-default);
+  background: var(--su-surface-primary);
+  color: var(--su-text-primary);
+  cursor: pointer;
+  transition: transform var(--su-motion-duration-instant, 120ms) var(--su-motion-ease-standard),
+              background-color var(--su-motion-duration-fast, 200ms) var(--su-motion-ease-standard);
+}
+
+.su-capsule-icon-btn:hover:not(:disabled) {
+  background: var(--su-bg-subtle);
+  transform: scale(1.04);
+}
+
+.su-capsule-icon-btn:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+.su-capsule-icon-btn:focus-visible {
+  outline: var(--su-focus-ring-width) solid var(--su-focus-ring-color);
+  outline-offset: var(--su-focus-ring-offset);
+}
+
+/* ── Capsule Input & Search Capsule ── */
+.su-capsule-input-wrap,
+.su-search-capsule {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--su-space-2, 8px);
+  min-height: var(--su-control-md, 42px);
+  padding: 0 var(--su-space-4, 16px);
+  border-radius: var(--su-radius-pill, 999px);
+  border: 1px solid var(--su-border-default);
+  background: var(--su-surface-primary);
+  color: var(--su-text-primary);
+  box-sizing: border-box;
+  transition: border-color var(--su-motion-duration-fast, 200ms) var(--su-motion-ease-standard),
+              box-shadow var(--su-motion-duration-fast, 200ms) var(--su-motion-ease-standard);
+}
+
+.su-capsule-input-wrap:focus-within,
+.su-search-capsule:focus-within {
+  border-color: var(--su-border-selected);
+  box-shadow: var(--su-focus-ring-shadow);
+}
+
+.su-capsule-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: var(--su-text-sm, 0.875rem);
+  outline: none;
+}
+
+/* ── Filter Capsule & Tag ── */
+.su-filter-capsule,
+.su-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--su-space-1, 4px);
+  min-height: var(--su-control-xs, 28px);
+  padding: 4px 12px;
+  border-radius: var(--su-radius-pill, 999px);
+  border: 1px solid var(--su-border-default);
+  background: var(--su-surface-primary);
+  color: var(--su-text-secondary);
+  font-size: var(--su-text-xs, 0.75rem);
+  font-weight: var(--su-weight-semibold, 600);
+  cursor: pointer;
+  user-select: none;
+  transition: background-color var(--su-motion-duration-fast, 200ms) var(--su-motion-ease-standard),
+              border-color var(--su-motion-duration-fast, 200ms) var(--su-motion-ease-standard),
+              color var(--su-motion-duration-fast, 200ms) var(--su-motion-ease-standard),
+              transform var(--su-motion-duration-instant, 120ms) var(--su-motion-ease-standard);
+}
+
+.su-filter-capsule[aria-pressed="true"],
+.su-filter-capsule.is-active {
+  background: var(--su-surface-selected);
+  border-color: var(--su-border-selected);
+  color: var(--su-text-brand);
+}
+
+.su-tag {
+  cursor: default;
+  background: var(--su-bg-subtle);
+}
+
+/* ── Capsule Group Spacing ── */
+.su-capsule-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--su-space-2, 8px);
+}
+
+/* ── Toggle Switch ── */
+.su-toggle {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 44px;
+  height: 26px;
+  padding: 3px;
+  border-radius: var(--su-radius-pill, 999px);
+  border: 1px solid var(--su-border-default);
+  background: var(--su-bg-subtle);
+  cursor: pointer;
+  box-sizing: border-box;
+  transition: background-color var(--su-motion-duration-fast, 200ms) var(--su-motion-ease-standard),
+              border-color var(--su-motion-duration-fast, 200ms) var(--su-motion-ease-standard);
+}
+
+.su-toggle__thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--su-surface-primary);
+  box-shadow: var(--su-elevation-1);
+  transition: transform var(--su-motion-duration-fast, 200ms) var(--su-motion-ease-spring, cubic-bezier(0.33, 1.53, 0.69, 0.99));
+}
+
+.su-toggle[aria-checked="true"] {
+  background: var(--su-action-primary);
+  border-color: transparent;
+}
+
+.su-toggle[aria-checked="true"] .su-toggle__thumb {
+  transform: translateX(18px);
+}
+
+.su-toggle:focus-visible {
+  outline: var(--su-focus-ring-width) solid var(--su-focus-ring-color);
+  outline-offset: var(--su-focus-ring-offset);
+}
+
+/* ── Disabled & Mobile Touch Targets ── */
+.su-capsule:disabled,
+.su-capsule[aria-disabled="true"],
+.su-capsule-icon-btn:disabled,
+.su-filter-capsule:disabled,
+.su-toggle:disabled {
+  opacity: var(--su-opacity-disabled, 0.48);
+  cursor: not-allowed;
+  transform: none;
+}
+
+@media (pointer: coarse) {
+  .su-capsule-icon-btn {
+    width: var(--su-touch-mobile, 44px);
+    height: var(--su-touch-mobile, 44px);
+    min-width: var(--su-touch-mobile, 44px);
+    min-height: var(--su-touch-mobile, 44px);
+  }
+  .su-filter-capsule {
+    min-height: 36px;
+    padding: 6px 14px;
+  }
+}

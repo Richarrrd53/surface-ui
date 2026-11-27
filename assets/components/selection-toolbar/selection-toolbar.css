@@ -1,0 +1,49 @@
+/* ============================================================
+   Surface UI — Selection Toolbar
+   Floating batch-action capsule bar when multi-selection is active.
+   ============================================================ */
+
+.su-selection-toolbar {
+  position: fixed;
+  left: 50%;
+  bottom: calc(var(--su-space-6, 24px) + env(safe-area-inset-bottom, 0px));
+  transform: translate3d(-50%, 140%, 0);
+  z-index: var(--su-layer-dock, 500);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--su-space-3, 12px);
+  padding: 8px 12px 8px 18px;
+  border-radius: var(--su-radius-pill, 999px);
+  background: var(--su-surface-floating-bg);
+  backdrop-filter: var(--su-surface-floating-blur);
+  -webkit-backdrop-filter: var(--su-surface-floating-blur);
+  border: var(--su-surface-floating-border);
+  box-shadow: var(--su-surface-floating-shadow);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 320ms var(--su-motion-ease-spring, cubic-bezier(0.33, 1.53, 0.69, 0.99)),
+              opacity 220ms ease;
+}
+
+.su-selection-toolbar.is-visible {
+  transform: translate3d(-50%, 0, 0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.su-selection-toolbar__count {
+  font-size: var(--su-text-sm, 0.875rem);
+  font-weight: var(--su-weight-bold, 700);
+  color: var(--su-text-primary);
+  white-space: nowrap;
+}
+
+.su-selection-toolbar__actions {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--su-space-2, 8px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .su-selection-toolbar { transition: none; }
+}

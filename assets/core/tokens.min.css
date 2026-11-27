@@ -1,0 +1,57 @@
+/* ============================================================
+   Surface UI — Minimal Tokens (Essential Mode)
+   Drop-in semantic variables that inherit or adapt to host themes
+   ============================================================ */
+
+:root {
+  --su-text-primary:   #0f172a;
+  --su-text-secondary: #475569;
+  --su-text-tertiary:  #64748b;
+  --su-text-disabled:  #cbd5e1;
+  --su-text-inverse:   #ffffff;
+  --su-text-danger:    #dc2626;
+
+  --su-bg-page:          #f8fafc;
+  --su-bg-subtle:        #f1f5f9;
+  --su-surface-primary:  #ffffff;
+  --su-surface-elevated: #ffffff;
+  --su-surface-overlay:  rgba(15, 23, 42, 0.45);
+  --su-surface-selected: rgba(37, 99, 235, 0.08);
+  --su-surface-disabled: #f1f5f9;
+
+  --su-border-default:  #e2e8f0;
+  --su-border-subtle:   rgba(226, 232, 240, 0.7);
+  --su-border-selected: #2563eb;
+  --su-action-primary:  #2563eb;
+  --su-action-primary-hover: #1d4ed8;
+  --su-action-danger:   #ef4444;
+  --su-action-danger-hover: #dc2626;
+
+  --su-radius-sm:   8px;
+  --su-radius-md:   16px;
+  --su-radius-lg:   24px;
+  --su-radius-pill: 999px;
+  --su-radius-continuous-md: var(--su-radius-md);
+  --su-radius-continuous-lg: var(--su-radius-lg);
+  --su-radius-continuous-2xl: 40px;
+
+  --su-control-md: 42px;
+  --su-touch-mobile: 44px;
+  --su-focus-ring-width: 2px;
+  --su-focus-ring-offset: 2px;
+  --su-focus-ring-color: #60a5fa;
+  --su-elevation-2: 0 12px 28px rgba(15, 23, 42, 0.08), 0 4px 10px rgba(15, 23, 42, 0.04);
+  --su-elevation-4: 0 24px 64px rgba(15, 23, 42, 0.16), 0 10px 24px rgba(15, 23, 42, 0.08);
+
+  --su-layer-nav:      200;
+  --su-layer-dropdown: 300;
+  --su-layer-overlay:  600;
+  --su-layer-modal:    700;
+  --su-layer-toast:    800;
+
+  --su-motion-duration-instant: 120ms;
+  --su-motion-duration-fast:    200ms;
+  --su-motion-duration-base:    300ms;
+  --su-motion-ease-standard:    cubic-bezier(0.4, 0, 0.2, 1);
+  --su-motion-ease-decelerate:  cubic-bezier(0.16, 1, 0.3, 1);
+}

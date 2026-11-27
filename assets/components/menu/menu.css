@@ -1,0 +1,85 @@
+/* ============================================================
+   Surface UI — Lightweight Menu System
+   Used for standard menus without full SDF liquid morphing.
+   ============================================================ */
+
+.su-menu {
+  position: fixed;
+  z-index: var(--su-layer-dropdown, 300);
+  min-width: 180px;
+  max-width: min(320px, calc(100vw - 24px));
+  padding: 6px;
+  border-radius: var(--su-radius-continuous-md, 16px);
+  background: var(--su-surface-floating-reading-bg);
+  border: var(--su-surface-floating-border);
+  box-shadow: var(--su-surface-floating-shadow);
+  backdrop-filter: var(--su-surface-floating-blur);
+  -webkit-backdrop-filter: var(--su-surface-floating-blur);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  box-sizing: border-box;
+  opacity: 0;
+  transform: scale(0.95) translateY(-4px);
+  transform-origin: top center;
+  transition: opacity var(--su-motion-duration-fast, 200ms) var(--su-motion-ease-decelerate),
+              transform var(--su-motion-duration-fast, 200ms) var(--su-motion-ease-decelerate);
+}
+
+.su-menu.is-open {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+}
+
+.su-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: var(--su-radius-pill, 999px);
+  background: transparent;
+  color: var(--su-text-primary);
+  font-family: inherit;
+  font-size: var(--su-text-sm, 0.875rem);
+  font-weight: 550;
+  text-align: left;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
+.su-menu-item:hover:not(:disabled),
+.su-menu-item:focus-visible:not(:disabled) {
+  background: var(--su-surface-selected);
+  outline: none;
+}
+
+.su-menu-item[aria-checked="true"] {
+  color: var(--su-action-primary);
+}
+
+.su-menu-item[data-danger="true"] {
+  color: var(--su-text-danger);
+}
+
+.su-menu-item[data-danger="true"]:hover:not(:disabled) {
+  background: var(--su-status-error-bg);
+}
+
+.su-menu-item:disabled {
+  opacity: var(--su-opacity-disabled, 0.48);
+  cursor: not-allowed;
+}
+
+.su-menu-divider {
+  height: 1px;
+  background: var(--su-border-subtle);
+  margin: 4px 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .su-menu { transition: none; }
+}

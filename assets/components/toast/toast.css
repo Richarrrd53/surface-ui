@@ -1,0 +1,64 @@
+/* ============================================================
+   Surface UI — Toast & Undo Notification System
+   ============================================================ */
+
+.su-toast-stack {
+  position: fixed;
+  left: 50%;
+  bottom: calc(var(--su-space-6, 24px) + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  z-index: var(--su-layer-toast, 800);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+  max-width: min(460px, calc(100vw - 32px));
+}
+
+.su-toast {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  border-radius: var(--su-radius-pill, 999px);
+  background: var(--su-slate-900, #0f172a);
+  color: #ffffff;
+  font-family: var(--su-font-body);
+  font-size: var(--su-text-sm, 0.875rem);
+  font-weight: var(--su-weight-medium, 500);
+  box-shadow: var(--su-elevation-3);
+  pointer-events: auto;
+  opacity: 0;
+  transform: translate3d(0, 12px, 0) scale(0.96);
+  transition: opacity 220ms ease, transform 280ms var(--su-motion-ease-decelerate, cubic-bezier(0.16, 1, 0.3, 1));
+}
+
+.su-toast.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.su-toast[data-variant="success"] { border-left: 3px solid var(--su-status-success, #10b981); }
+.su-toast[data-variant="error"]   { border-left: 3px solid var(--su-status-error, #ef4444); }
+.su-toast[data-variant="warning"] { border-left: 3px solid var(--su-status-warning, #f59e0b); }
+.su-toast[data-variant="info"]    { border-left: 3px solid var(--su-status-info, #0ea5e9); }
+
+.su-toast__undo {
+  border: 0;
+  background: rgba(255, 255, 255, 0.14);
+  color: #93c5fd;
+  font: inherit;
+  font-weight: var(--su-weight-bold, 700);
+  padding: 4px 12px;
+  border-radius: var(--su-radius-pill, 999px);
+  cursor: pointer;
+}
+
+.su-toast__undo:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .su-toast { transition: none; }
+}

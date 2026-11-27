@@ -1,0 +1,91 @@
+/* ============================================================
+   Surface UI — Adaptive Sidebar & App Shell
+   Smooth width transition via CSS variable without full-page layout thrashing.
+   ============================================================ */
+
+.su-shell {
+  display: flex;
+  width: 100%;
+  min-height: 100dvh;
+  background: var(--su-surface-shell, #0c1324);
+  box-sizing: border-box;
+}
+
+.su-sidebar {
+  position: relative;
+  flex: 0 0 var(--su-sidebar-current, 64px);
+  width: var(--su-sidebar-current, 64px);
+  display: flex;
+  flex-direction: column;
+  padding: 16px 10px;
+  box-sizing: border-box;
+  color: rgba(248, 250, 252, 0.85);
+  transition: width 360ms var(--su-motion-ease-decelerate, cubic-bezier(0.16, 1, 0.3, 1)),
+              flex-basis 360ms var(--su-motion-ease-decelerate, cubic-bezier(0.16, 1, 0.3, 1));
+  overflow: hidden;
+  user-select: none;
+}
+
+.su-sidebar[data-expanded="true"] {
+  --su-sidebar-current: var(--su-sidebar-expanded, 248px);
+}
+
+.su-sidebar__item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 44px;
+  padding: 0 10px;
+  border-radius: var(--su-radius-pill, 999px);
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-family: var(--su-font-body);
+  font-size: var(--su-text-sm, 0.875rem);
+  font-weight: var(--su-weight-semibold, 600);
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.su-sidebar__item:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+}
+
+.su-sidebar__item[aria-current="page"],
+.su-sidebar__item.is-active {
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+}
+
+.su-sidebar__label {
+  opacity: 0;
+  transform: translateX(-6px);
+  transition: opacity 200ms ease, transform 240ms var(--su-motion-ease-decelerate);
+  pointer-events: none;
+}
+
+.su-sidebar[data-expanded="true"] .su-sidebar__label {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.su-shell__canvas {
+  flex: 1 1 0;
+  min-width: 0;
+  margin: 10px 10px 10px 0;
+  border-radius: var(--su-radius-xl, 32px);
+  background: var(--su-bg-canvas, #f8fafc);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  contain: layout style;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .su-sidebar,
+  .su-sidebar__label { transition: none; }
+}

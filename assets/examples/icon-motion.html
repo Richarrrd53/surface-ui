@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Icon Motion — Standalone Example</title>
+  <link rel="stylesheet" href="../core/tokens.css">
+  <link rel="stylesheet" href="../core/motion.css">
+  <link rel="stylesheet" href="../components/button/button.css">
+  <style>
+    body { margin: 0; font-family: var(--su-font-body); background: var(--su-bg-page); padding: 28px; }
+    .grid { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+  </style>
+</head>
+<body>
+  <h2>Semantic SVG Icon Motion (Hover or Click)</h2>
+  <div id="stage" class="grid">
+    <button type="button" class="su-btn su-btn-secondary"><svg data-im-icon="home" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path data-im-part="roof" d="m3 9 9-7 9 7"/><path data-im-part="body" d="M5 10v10h14V10"/></svg><span>Home</span></button>
+    <button type="button" class="su-btn su-btn-secondary"><svg data-im-icon="folder" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path data-im-part="lid" d="M3 7h6l2 2h10"/><path data-im-part="body" d="M3 7v11a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9H3"/></svg><span>Folder</span></button>
+    <button type="button" class="su-btn su-btn-secondary"><svg data-im-icon="trash" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path data-im-part="lid" d="M3 6h18M8 6V4h8v2"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/></svg><span>Trash</span></button>
+    <button type="button" class="su-btn su-btn-secondary"><svg data-im-icon="pencil" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path data-im-part="body" d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg><span>Edit</span></button>
+    <button type="button" class="su-btn su-btn-secondary"><svg data-im-icon="custom-star" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon data-im-part="star" points="12 2 15 8.5 22 9.3 17 14 18.2 21 12 17.5 5.8 21 7 14 2 9.3 9 8.5 12 2"/></svg><span>Custom Star</span></button>
+  </div>
+  <script src="../components/icon-motion/icon-motion.js"></script>
+  <script>
+    SurfaceUI.IconMotion.register('custom-star', {
+      family: 'organic', duration: 900,
+      parts: { star: { origin: '12px 12px', keyframes: [{ transform: 'rotate(0deg) scale(1)' }, { transform: 'rotate(24deg) scale(1.16)', offset: 0.45 }, { transform: 'rotate(0deg) scale(1)' }] } }
+    });
+    SurfaceUI.IconMotion.bindContainer(document.getElementById('stage'));
+  </script>
+</body>
+</html>

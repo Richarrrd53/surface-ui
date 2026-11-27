@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shared Element Transition — Standalone Example</title>
+  <link rel="stylesheet" href="../core/tokens.css">
+  <link rel="stylesheet" href="../components/continuous-corners/continuous-corners.css">
+  <style>
+    body { margin: 0; font-family: var(--su-font-body); background: var(--su-bg-page); padding: 32px; }
+    .grid { display: flex; gap: 20px; flex-wrap: wrap; }
+    .cover { width: 220px; aspect-ratio: 16 / 9; border-radius: var(--su-radius-continuous-md); background: linear-gradient(135deg, #2563eb, #0ea5e9); color: #fff; display: grid; place-items: center; font-weight: 700; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h2>Click a card to launch Shared Element Transition</h2>
+  <div class="grid">
+    <div class="su-card cover" data-ratio="1.777">16:9 Scene</div>
+    <div class="su-card cover" style="background:linear-gradient(135deg,#7c3aed,#ec4899)" data-ratio="1">1:1 Square</div>
+  </div>
+  <script src="../core/motion-coordinator.js"></script>
+  <script src="../components/shared-element/shared-element.js"></script>
+  <script>
+    document.querySelectorAll('.cover').forEach((el) => {
+      el.addEventListener('click', async () => {
+        const session = window.SharedElementTransition.launch(el, { aspectRatio: Number(el.dataset.ratio) });
+        await session.ready;
+        session.layer.addEventListener('click', () => session.reverse(), { once: true });
+      });
+    });
+  </script>
+</body>
+</html>

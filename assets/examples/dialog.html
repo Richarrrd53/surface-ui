@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dialog System v0.2.0 — Default Blur &amp; Presets</title>
+  <link rel="stylesheet" href="../core/tokens.css">
+  <link rel="stylesheet" href="../core/motion.css">
+  <link rel="stylesheet" href="../components/button/button.css">
+  <link rel="stylesheet" href="../components/dialog/dialog.css">
+  <style>
+    body { margin: 0; font-family: var(--su-font-body); background: linear-gradient(135deg, #dbeafe, #f8fafc); min-height: 100dvh; padding: 32px; display: flex; flex-direction: column; gap: 16px; }
+    .row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+  </style>
+</head>
+<body>
+  <h2>Dialog System (Default Blurred + Dimmed Backdrop)</h2>
+  <div class="row">
+    <label>Blur Motion:
+      <select id="blur-mode">
+        <option value="auto" selected>auto (default)</option>
+        <option value="progressive">progressive</option>
+        <option value="fixed">fixed</option>
+        <option value="none">none</option>
+      </select>
+    </label>
+    <label>Blur Radius: <input id="blur-rad" type="number" value="12" min="0" max="32" style="width:64px"></label>
+    <label>Opacity: <input id="dim-op" type="number" value="0.4" step="0.05" min="0" max="0.9" style="width:64px"></label>
+  </div>
+  <div class="row">
+    <button type="button" id="b-alert" class="su-btn su-btn-secondary">Alert</button>
+    <button type="button" id="b-confirm" class="su-btn su-btn-danger">Delete Confirm</button>
+    <button type="button" id="b-prompt" class="su-btn su-btn-primary">Prompt</button>
+  </div>
+  <pre id="out" style="margin-top:8px"></pre>
+  <script src="../core/motion-coordinator.js"></script>
+  <script src="../core/overlay-manager.js"></script>
+  <script src="../components/dialog/dialog.js"></script>
+  <script>
+    const out = document.getElementById('out');
+    const getBackdrop = () => ({
+      material: document.getElementById('blur-mode').value === 'none' ? 'none' : 'blur',
+      blurMotion: document.getElementById('blur-mode').value,
+      blurRadius: Number(document.getElementById('blur-rad').value) || 12,
+      opacity: Number(document.getElementById('dim-op').value) || 0.4
+    });
+    document.getElementById('b-alert').onclick = async () => {
+      out.textContent = JSON.stringify(await SurfaceUI.Dialog.alert({ title: 'Saved', description: 'Default modal uses blurred + dimmed scrim.', backdrop: getBackdrop() }));
+    };
+    document.getElementById('b-confirm').onclick = async () => {
+      out.textContent = JSON.stringify(await SurfaceUI.Dialog.confirm({ title: 'Delete Project?', description: 'This cannot be undone.', danger: true, confirmText: 'Delete', backdrop: getBackdrop() }));
+    };
+    document.getElementById('b-prompt').onclick = async () => {
+      out.textContent = JSON.stringify(await SurfaceUI.Dialog.prompt({ title: 'Rename', label: 'Project Title', value: 'Scene 01', backdrop: getBackdrop() }));
+    };
+  </script>
+</body>
+</html>

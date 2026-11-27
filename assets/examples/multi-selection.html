@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Multi-Selection &amp; Selection Toolbar — Standalone Example</title>
+  <link rel="stylesheet" href="../core/tokens.css">
+  <link rel="stylesheet" href="../components/continuous-corners/continuous-corners.css">
+  <link rel="stylesheet" href="../components/button/button.css">
+  <link rel="stylesheet" href="../components/selection-toolbar/selection-toolbar.css">
+  <style>
+    body { margin: 0; font-family: var(--su-font-body); background: var(--su-bg-page); padding: 24px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; margin-top: 16px; }
+    .item { padding: 24px 16px; background: var(--su-surface-primary); border: 1.5px solid var(--su-border-default); text-align: center; cursor: pointer; user-select: none; }
+    .item.is-selected { border-color: var(--su-border-selected); background: var(--su-surface-selected); }
+  </style>
+</head>
+<body>
+  <h2>Multi-Selection (Long-press, Ctrl/Shift, or Drag Marquee)</h2>
+  <div id="grid" class="grid">
+    <div class="su-card item" data-select-id="s1">Clip 01</div>
+    <div class="su-card item" data-select-id="s2">Clip 02</div>
+    <div class="su-card item" data-select-id="s3">Clip 03</div>
+    <div class="su-card item" data-select-id="s4">Clip 04</div>
+    <div class="su-card item" data-select-id="s5">Clip 05</div>
+    <div class="su-card item" data-select-id="s6">Clip 06</div>
+  </div>
+  <div id="bar" class="su-selection-toolbar">
+    <span id="bar-count" class="su-selection-toolbar__count">0 selected</span>
+    <div class="su-selection-toolbar__actions">
+      <button type="button" id="sel-all" class="su-btn su-btn-xs su-btn-secondary">Select All</button>
+      <button type="button" id="sel-clear" class="su-btn su-btn-xs su-btn-ghost">Cancel</button>
+    </div>
+  </div>
+  <script src="../components/selection-controller/selection-controller.js"></script>
+  <script>
+    const bar = document.getElementById('bar');
+    const countEl = document.getElementById('bar-count');
+    const ctrl = SurfaceUI.Selection.create({
+      container: document.getElementById('grid'),
+      onChange: ({ active, count }) => {
+        bar.classList.toggle('is-visible', active);
+        countEl.textContent = `${count} selected`;
+      }
+    });
+    document.querySelectorAll('.item').forEach((el) => el.addEventListener('click', (e) => ctrl.handleItemClick(el.dataset.selectId, e)));
+    document.getElementById('sel-all').onclick = () => ctrl.selectAll();
+    document.getElementById('sel-clear').onclick = () => ctrl.clear();
+  </script>
+</body>
+</html>

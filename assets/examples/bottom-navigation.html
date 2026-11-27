@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Floating Bottom Navigation — Standalone Example</title>
+  <link rel="stylesheet" href="../core/tokens.css">
+  <link rel="stylesheet" href="../components/bottom-navigation/bottom-navigation.css">
+  <style>
+    body { margin: 0; font-family: var(--su-font-body); background: linear-gradient(135deg, #e0f2fe, #f8fafc); min-height: 100dvh; padding: 24px; }
+  </style>
+</head>
+<body>
+  <h2>Tactile Floating Bottom Navigation</h2>
+  <p>Drag across tabs or tap to feel spring snap and indicator tracking.</p>
+  <p id="nav-out">Active: home</p>
+
+  <nav id="nav" class="su-bottom-nav" aria-label="Primary Navigation">
+    <div class="su-bottom-nav__indicator" aria-hidden="true"></div>
+    <div class="su-bottom-nav__track su-bottom-nav__track--base">
+      <button type="button" class="su-bottom-nav__item" data-nav-id="home" aria-current="page">Home</button>
+      <button type="button" class="su-bottom-nav__item" data-nav-id="projects">Projects</button>
+      <div class="su-bottom-nav__center-action"><button type="button" class="su-bottom-nav__center-btn" aria-label="Create">+</button></div>
+      <button type="button" class="su-bottom-nav__item" data-nav-id="templates">Templates</button>
+      <button type="button" class="su-bottom-nav__item" data-nav-id="settings">Settings</button>
+    </div>
+    <div class="su-bottom-nav__track su-bottom-nav__track--focus" aria-hidden="true">
+      <span class="su-bottom-nav__item">Home</span>
+      <span class="su-bottom-nav__item">Projects</span>
+      <div class="su-bottom-nav__center-action"></div>
+      <span class="su-bottom-nav__item">Templates</span>
+      <span class="su-bottom-nav__item">Settings</span>
+    </div>
+  </nav>
+
+  <script src="../components/gesture-motion/gesture-motion.js"></script>
+  <script src="../components/bottom-navigation/bottom-navigation.js"></script>
+  <script>
+    window.TactileNavigation.mount(document.getElementById('nav'), {
+      onSelect: (_, id) => { document.getElementById('nav-out').textContent = `Active: ${id}`; }
+    });
+  </script>
+</body>
+</html>

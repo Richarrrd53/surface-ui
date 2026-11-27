@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bottom Sheet — Standalone Example</title>
+  <link rel="stylesheet" href="../core/tokens.css">
+  <link rel="stylesheet" href="../components/button/button.css">
+  <link rel="stylesheet" href="../components/bottom-sheet/bottom-sheet.css">
+  <style>body { margin: 0; font-family: var(--su-font-body); background: var(--su-bg-page); padding: 28px; }</style>
+</head>
+<body>
+  <button type="button" id="open" class="su-btn su-btn-primary">Open Bottom Sheet</button>
+  <script src="../core/overlay-manager.js"></script>
+  <script src="../components/gesture-motion/gesture-motion.js"></script>
+  <script src="../components/bottom-sheet/bottom-sheet.js"></script>
+  <script>
+    document.getElementById('open').onclick = () => {
+      SurfaceUI.BottomSheet.open({
+        label: 'Sheet',
+        content: '<h3 style="margin-top:0">Bottom Sheet</h3><p>Drag down or press Escape to dismiss.</p>'
+      });
+    };
+  </script>
+</body>
+</html>

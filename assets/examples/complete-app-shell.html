@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Complete App Shell — Surface UI</title>
+  <link rel="stylesheet" href="../core/tokens.css">
+  <link rel="stylesheet" href="../core/motion.css">
+  <link rel="stylesheet" href="../components/continuous-corners/continuous-corners.css">
+  <link rel="stylesheet" href="../components/button/button.css">
+  <link rel="stylesheet" href="../components/sidebar/sidebar.css">
+  <link rel="stylesheet" href="../components/dynamic-mask/dynamic-mask.css">
+  <link rel="stylesheet" href="../components/dialog/dialog.css">
+  <link rel="stylesheet" href="../components/toast/toast.css">
+  <style>
+    body { margin: 0; font-family: var(--su-font-body); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; margin-top: 20px; }
+    .card { padding: 20px; background: var(--su-surface-primary); border: 1px solid var(--su-border-default); }
+  </style>
+</head>
+<body>
+  <div class="su-shell">
+    <aside id="sidebar" class="su-sidebar" data-expanded="false">
+      <button type="button" class="su-sidebar__item" data-sidebar-toggle aria-expanded="false">
+        <span>&#9776;</span><span class="su-sidebar__label">Collapse</span>
+      </button>
+      <a href="#home" class="su-sidebar__item is-active"><span>&#8962;</span><span class="su-sidebar__label">Home</span></a>
+      <a href="#projects" class="su-sidebar__item"><span>&#128193;</span><span class="su-sidebar__label">Projects</span></a>
+    </aside>
+    <main class="su-shell__canvas">
+      <div id="scroll" class="su-scroll-mask" style="flex:1;padding:20px 24px">
+        <header id="hdr" class="su-blur-header">
+          <div>
+            <h1 class="su-blur-header__title">Adaptive App Shell</h1>
+            <p class="su-blur-header__subtitle">Sidebar + Blur Header + Dynamic Mask + Dialogs</p>
+          </div>
+          <button type="button" id="new-btn" class="su-btn su-btn-primary">New Item</button>
+        </header>
+        <div class="grid" id="grid"></div>
+      </div>
+    </main>
+  </div>
+  <script src="../core/motion-coordinator.js"></script>
+  <script src="../core/overlay-manager.js"></script>
+  <script src="../components/sidebar/sidebar.js"></script>
+  <script src="../components/dynamic-mask/dynamic-mask.js"></script>
+  <script src="../components/dialog/dialog.js"></script>
+  <script src="../components/toast/toast.js"></script>
+  <script>
+    window.AdaptiveSidebar.mount(document.getElementById('sidebar'));
+    window.DynamicMaskSystem.attach(document.getElementById('scroll'), { header: '#hdr', maskSize: 36 });
+    const grid = document.getElementById('grid');
+    for (let i = 1; i <= 18; i++) {
+      const c = document.createElement('div');
+      c.className = 'su-card card';
+      c.innerHTML = `<strong>Module ${i}</strong><p>Independent surface card.</p>`;
+      grid.appendChild(c);
+    }
+    document.getElementById('new-btn').onclick = async () => {
+      const res = await window.DialogService.prompt({ title: 'Create Item', label: 'Name', placeholder: 'Untitled' });
+      if (res.confirmed) window.ToastSystem.success(`Created "${res.value || 'Untitled'}"`);
+    };
+  </script>
+</body>
+</html>

@@ -1,0 +1,113 @@
+/* ============================================================
+   Surface UI v0.2.0 — Dynamic Mask & Blur Header CSS
+   Supports vertical/horizontal masks, progressive edge blur layers,
+   inverse mask bottom nav integration, and scroll-progress Blur Header.
+   ============================================================ */
+
+.su-scroll-mask {
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+}
+
+.su-scroll-mask[data-mask-direction="horizontal"] {
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.su-edge-host,
+.progressive-edge-host {
+  position: relative;
+}
+
+.progressive-edge-blur {
+  display: var(--su-edge-detail-display, block);
+  position: absolute;
+  pointer-events: none;
+  z-index: 19;
+  backdrop-filter: blur(var(--edge-blur, 10px));
+  -webkit-backdrop-filter: blur(var(--edge-blur, 10px));
+}
+
+.progressive-edge-blur--tint {
+  display: block;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  background: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--su-bg-canvas, #f8fafc) var(--su-edge-tint-start, 50%), transparent) 0%,
+    color-mix(in srgb, var(--su-bg-canvas, #f8fafc) var(--su-edge-tint-middle, 30%), transparent) 40%,
+    transparent 100%
+  );
+}
+
+.progressive-edge-blur--bottom.progressive-edge-blur--tint {
+  display: var(--su-edge-bottom-tint-display, none);
+  rotate: 180deg;
+}
+
+/* ── Blur Header ── */
+.su-blur-header {
+  position: sticky;
+  top: 0;
+  z-index: var(--su-layer-sticky, 100);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--su-space-4, 16px);
+  padding: 14px 20px;
+  border-radius: var(--su-radius-xl, 24px);
+  transform-origin: top center;
+  --su-header-scroll-progress: 0;
+  transition: gap var(--su-motion-header-duration, 320ms) var(--su-motion-ease-standard),
+              scale var(--su-motion-header-duration, 320ms) var(--su-motion-ease-standard),
+              border-radius var(--su-motion-header-duration, 320ms) var(--su-motion-ease-standard),
+              background-color var(--su-motion-header-duration, 320ms) var(--su-motion-ease-standard),
+              box-shadow var(--su-motion-header-duration, 320ms) var(--su-motion-ease-standard);
+}
+
+.su-blur-header.is-content-scrolled {
+  scale: 0.96;
+  border-radius: var(--su-radius-pill, 999px);
+  background: var(--su-surface-floating-bg);
+  backdrop-filter: var(--su-surface-floating-blur);
+  -webkit-backdrop-filter: var(--su-surface-floating-blur);
+  border: var(--su-surface-floating-border);
+  box-shadow: var(--su-surface-floating-shadow);
+}
+
+.su-blur-header__title {
+  margin: 0;
+  font-family: var(--su-font-display);
+  font-size: clamp(1.25rem, 2vw, 1.75rem);
+  font-weight: var(--su-weight-black, 900);
+  line-height: 1.15;
+  color: var(--su-text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.su-blur-header__subtitle {
+  margin: 4px 0 0;
+  font-size: var(--su-text-sm, 0.875rem);
+  color: var(--su-text-secondary);
+  max-height: var(--header-sub-height, 48px);
+  overflow: hidden;
+  opacity: 1;
+  transition: max-height var(--su-motion-header-duration, 320ms) var(--su-motion-ease-standard),
+              opacity var(--su-motion-header-duration, 320ms) var(--su-motion-ease-standard),
+              margin-top var(--su-motion-header-duration, 320ms) var(--su-motion-ease-standard);
+}
+
+.su-blur-header.is-content-scrolled .su-blur-header__subtitle {
+  max-height: 0;
+  margin-top: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .su-blur-header,
+  .su-blur-header__subtitle { transition: none; }
+}

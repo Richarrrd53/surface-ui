@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Math Curve Loader — Standalone Example</title>
+  <link rel="stylesheet" href="../core/tokens.css">
+  <link rel="stylesheet" href="../components/math-curve-loader/math-curve-loader.css">
+  <style>body { margin: 0; font-family: var(--su-font-body); background: var(--su-bg-page); padding: 28px; display: flex; gap: 24px; align-items: center; }</style>
+</head>
+<body>
+  <div id="rose" class="su-math-loader"></div>
+  <div id="liss" class="su-math-loader" style="color:#0ea5e9"></div>
+  <div class="su-skeleton" style="width:180px;height:64px"></div>
+  <script src="../components/math-curve-loader/math-curve-loader.js"></script>
+  <script>
+    MathCurveLoader.init({ container: document.getElementById('rose'), curve: 'rose' });
+    MathCurveLoader.init({ container: document.getElementById('liss'), curve: 'lissajous', compact: true });
+  </script>
+</body>
+</html>

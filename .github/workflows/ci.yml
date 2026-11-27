@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  validate-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Validate component structure
+        run: node scripts/validate-components.js
+
+      - name: Run unit and integration tests
+        run: node --test tests/unit/*.test.js tests/integration/*.test.js
+
+      - name: Run headless Chromium browser tests
+        env:
+          SU_DISABLE_GPU: "1"
+        run: node scripts/run-browser-tests.js
+
+      - name: Package skill and verify unpacked copy
+        run: node scripts/package-skill.js --verify-unpack
+
+      - name: Upload dist/skill.zip artifact (private workflow run)
+        uses: actions/upload-artifact@v4
+        with:
+          name: surface-ui-skill
+          path: dist/skill.zip
+          retention-days: 14

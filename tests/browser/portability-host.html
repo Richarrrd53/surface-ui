@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Environment B — Existing Host Project Isolation</title>
+  <style>
+    body { margin: 0; font-family: "Times New Roman", serif; background: rgb(254, 243, 199); color: #1c1917; padding: 24px; }
+    .host-btn { padding: 8px 16px; border: 2px solid #78350f; background: #fde68a; cursor: pointer; }
+  </style>
+  <script>
+    // Pre-existing host globals with identical legacy names
+    window.DialogService = { isHostOriginal: true, alert: () => 'host-alert' };
+    window.OverlayManager = { isHostOriginal: true };
+  </script>
+  <link rel="stylesheet" href="../../assets/core/tokens.min.css">
+  <link rel="stylesheet" href="../../assets/core/motion.css">
+  <link rel="stylesheet" href="../../assets/components/dialog/dialog.css">
+</head>
+<body>
+  <h1 class="host-title">Existing Host Project</h1>
+  <button type="button" id="su-open-btn" class="host-btn">Open SurfaceUI Dialog</button>
+
+  <script src="../../assets/core/motion-coordinator.js"></script>
+  <script src="../../assets/core/overlay-manager.js"></script>
+  <script src="../../assets/components/dialog/dialog.js"></script>
+  <script>
+    document.getElementById('su-open-btn').addEventListener('click', () => {
+      window.SurfaceUI.Dialog.alert({
+        title: 'Isolated SurfaceUI Dialog',
+        description: 'Does not clobber host DialogService or OverlayManager.'
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,320 @@
+/* ============================================================
+   Surface UI — Master Design Tokens
+   Layer 1: Primitives -> Layer 2: Semantic -> Layer 3: Component
+   Extracted & generalized from StoryboardAI Design System v3.0
+   ============================================================ */
+
+:root {
+  /* ── Layer 1: Primitive Color Scales ── */
+  --su-blue-50:  #eff6ff;
+  --su-blue-100: #dbeafe;
+  --su-blue-200: #bfdbfe;
+  --su-blue-300: #93c5fd;
+  --su-blue-400: #60a5fa;
+  --su-blue-500: #3b82f6;
+  --su-blue-600: #2563eb;
+  --su-blue-700: #1d4ed8;
+  --su-blue-800: #1e40af;
+  --su-blue-900: #1e3a8a;
+  --su-blue-950: #172554;
+
+  --su-slate-50:  #f8fafc;
+  --su-slate-100: #f1f5f9;
+  --su-slate-200: #e2e8f0;
+  --su-slate-300: #cbd5e1;
+  --su-slate-400: #94a3b8;
+  --su-slate-500: #64748b;
+  --su-slate-600: #475569;
+  --su-slate-700: #334155;
+  --su-slate-800: #1e293b;
+  --su-slate-900: #0f172a;
+  --su-slate-950: #020617;
+
+  --su-emerald-50:  #ecfdf5;
+  --su-emerald-500: #10b981;
+  --su-emerald-600: #059669;
+  --su-amber-50:    #fffbeb;
+  --su-amber-500:   #f59e0b;
+  --su-amber-600:   #d97706;
+  --su-red-50:      #fef2f2;
+  --su-red-400:     #f87171;
+  --su-red-500:     #ef4444;
+  --su-red-600:     #dc2626;
+  --su-red-700:     #b91c1c;
+  --su-sky-50:      #f0f9ff;
+  --su-sky-500:     #0ea5e9;
+
+  --su-white: #ffffff;
+  --su-black: #000000;
+
+  /* ── Layer 2: Semantic Color Roles (Light Default) ── */
+  --su-text-primary:   var(--su-slate-900);
+  --su-text-secondary: var(--su-slate-600);
+  --su-text-tertiary:  var(--su-slate-500);
+  --su-text-muted:     var(--su-slate-400);
+  --su-text-disabled:  var(--su-slate-300);
+  --su-text-inverse:   var(--su-white);
+  --su-text-brand:     var(--su-blue-600);
+  --su-text-danger:    var(--su-red-600);
+  --su-text-success:   var(--su-emerald-600);
+
+  --su-bg-page:           var(--su-slate-50);
+  --su-bg-canvas:         var(--su-slate-50);
+  --su-bg-subtle:         var(--su-slate-100);
+  --su-surface-shell:     #0c1324;
+  --su-surface-primary:   var(--su-white);
+  --su-surface-secondary: var(--su-slate-50);
+  --su-surface-elevated:  var(--su-white);
+  --su-surface-overlay:   rgba(15, 23, 42, 0.45);
+  --su-surface-selected:  rgba(37, 99, 235, 0.08);
+  --su-surface-disabled:  var(--su-slate-100);
+  --su-surface-skeleton:  #e9e9f2;
+
+  --su-border-default:  var(--su-slate-200);
+  --su-border-subtle:   rgba(226, 232, 240, 0.7);
+  --su-border-strong:   var(--su-slate-300);
+  --su-border-focus:    var(--su-blue-400);
+  --su-border-selected: var(--su-blue-600);
+  --su-border-danger:   var(--su-red-400);
+  --su-border-success:  var(--su-emerald-500);
+
+  --su-action-primary:        var(--su-blue-600);
+  --su-action-primary-hover:  var(--su-blue-700);
+  --su-action-primary-active: var(--su-blue-800);
+  --su-action-danger:         var(--su-red-500);
+  --su-action-danger-hover:   var(--su-red-600);
+  --su-action-danger-active:  var(--su-red-700);
+
+  --su-status-success:    var(--su-emerald-500);
+  --su-status-success-bg: var(--su-emerald-50);
+  --su-status-warning:    var(--su-amber-500);
+  --su-status-warning-bg: var(--su-amber-50);
+  --su-status-error:      var(--su-red-500);
+  --su-status-error-bg:   var(--su-red-50);
+  --su-status-info:       var(--su-sky-500);
+  --su-status-info-bg:    var(--su-sky-50);
+
+  /* ── Typography ── */
+  --su-font-display: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
+  --su-font-body:    system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
+  --su-font-mono:    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --su-text-xs:   0.75rem;
+  --su-text-sm:   0.875rem;
+  --su-text-base: 1rem;
+  --su-text-lg:   1.125rem;
+  --su-text-xl:   1.25rem;
+  --su-text-2xl:  1.5rem;
+
+  --su-weight-regular:  400;
+  --su-weight-medium:   500;
+  --su-weight-semibold: 600;
+  --su-weight-bold:     700;
+  --su-weight-black:    900;
+
+  --su-leading-tight:  1.15;
+  --su-leading-snug:   1.3;
+  --su-leading-normal: 1.5;
+
+  /* ── Spacing Scale (4px base) ── */
+  --su-space-1:  4px;
+  --su-space-2:  8px;
+  --su-space-3:  12px;
+  --su-space-4:  16px;
+  --su-space-5:  20px;
+  --su-space-6:  24px;
+  --su-space-8:  32px;
+  --su-space-10: 40px;
+  --su-space-12: 48px;
+  --su-space-16: 64px;
+
+  /* ── Sizing & Touch Targets ── */
+  --su-control-xs: 28px;
+  --su-control-sm: 36px;
+  --su-control-md: 42px;
+  --su-control-lg: 48px;
+  --su-touch-desktop: 36px;
+  --su-touch-mobile:  44px;
+
+  /* ── Focus Ring ── */
+  --su-focus-ring-width:  2px;
+  --su-focus-ring-offset: 2px;
+  --su-focus-ring-color:  var(--su-blue-400);
+  --su-focus-ring-shadow: 0 0 0 3px rgba(59, 130, 246, 0.22);
+
+  /* ── Radius & Continuous Corners ── */
+  --su-radius-xs:     4px;
+  --su-radius-sm:     8px;
+  --su-radius-md:     16px;
+  --su-radius-lg:     24px;
+  --su-radius-xl:     32px;
+  --su-radius-2xl:    40px;
+  --su-radius-pill:   999px;
+  --su-radius-circle: 50%;
+
+  --su-radius-squircle-xs:  7px;
+  --su-radius-squircle-sm:  14px;
+  --su-radius-squircle-md:  27px;
+  --su-radius-squircle-lg:  40px;
+  --su-radius-squircle-xl:  54px;
+  --su-radius-squircle-2xl: 68px;
+
+  --su-radius-continuous-xs:  var(--su-radius-xs);
+  --su-radius-continuous-sm:  var(--su-radius-sm);
+  --su-radius-continuous-md:  var(--su-radius-md);
+  --su-radius-continuous-lg:  var(--su-radius-lg);
+  --su-radius-continuous-xl:  var(--su-radius-xl);
+  --su-radius-continuous-2xl: var(--su-radius-2xl);
+
+  /* ── Borders & Opacity ── */
+  --su-border-thin:    1px;
+  --su-border-medium:  1.5px;
+  --su-opacity-disabled: 0.48;
+  --su-opacity-muted:    0.68;
+
+  /* ── Elevation & Shadows ── */
+  --su-elevation-0: none;
+  --su-elevation-1: 0 4px 14px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.03);
+  --su-elevation-2: 0 12px 28px rgba(15, 23, 42, 0.08), 0 4px 10px rgba(15, 23, 42, 0.04);
+  --su-elevation-3: 0 16px 40px rgba(15, 23, 42, 0.12), 0 6px 14px rgba(15, 23, 42, 0.06);
+  --su-elevation-4: 0 24px 64px rgba(15, 23, 42, 0.16), 0 10px 24px rgba(15, 23, 42, 0.08);
+  --su-elevation-overlay: 0 32px 100px rgba(15, 23, 42, 0.25);
+
+  /* ── Blur & Floating Acrylic Surface Tokens ── */
+  --su-blur-none:   0px;
+  --su-blur-subtle: 6px;
+  --su-blur-base:   12px;
+  --su-blur-nav:    20px;
+  --su-blur-glass:  24px;
+  --su-blur-modal:  28px;
+
+  --su-surface-floating-bg:         linear-gradient(180deg, rgba(255, 255, 255, 0.88) 0%, rgba(242, 242, 236, 0.78) 100%);
+  --su-surface-floating-reading-bg: rgba(250, 251, 253, 0.96);
+  --su-surface-floating-opaque-bg:  var(--su-surface-elevated);
+  --su-surface-floating-border:     1px solid rgba(255, 255, 255, 0.7);
+  --su-surface-floating-blur:       blur(9px) saturate(170%) brightness(1.06);
+  --su-surface-floating-shadow:     0 14px 32px rgba(0, 0, 0, 0.13), 0 2px 8px rgba(0, 0, 0, 0.04);
+  --su-surface-floating-highlight:  inset 0 1.5px 2px rgba(255, 255, 255, 0.92), inset 0 -2px 4px rgba(120, 120, 110, 0.06);
+  --su-surface-floating-toplight:   linear-gradient(180deg, rgba(255, 255, 255, 0.22), transparent 55%);
+
+  /* ── Z-Index Layers (10-tier standardized stack) ── */
+  --su-layer-base:       0;
+  --su-layer-content:    10;
+  --su-layer-sticky:     100;
+  --su-layer-nav:        200;
+  --su-layer-dropdown:   300;
+  --su-layer-popover:    400;
+  --su-layer-dock:       500;
+  --su-layer-overlay:    600;
+  --su-layer-transition: 650;
+  --su-layer-modal:      700;
+  --su-layer-toast:      800;
+  --su-layer-system:     20000;
+
+  /* ── Breakpoints ── */
+  --su-bp-mobile:  768px;
+  --su-bp-tablet:  1024px;
+  --su-bp-desktop: 1280px;
+
+  /* ── Layer 3: Component Tokens ── */
+  --su-btn-primary-bg:   var(--su-action-primary);
+  --su-btn-primary-text: var(--su-white);
+  --su-dialog-backdrop-bg: var(--su-surface-overlay);
+  --su-dialog-duration:    400ms;
+  --su-dialog-enter-ease:  cubic-bezier(0.34, 1.59, 0.69, 0.99);
+  --su-dialog-exit-ease:   cubic-bezier(0.31, 0.01, 0.66, -0.59);
+
+  --su-edge-detail-display:      block;
+  --su-edge-bottom-tint-display: none;
+  --su-edge-tint-start:          50%;
+  --su-edge-tint-middle:         30%;
+
+  --su-nav-height:         64px;
+  --su-nav-offset:         var(--su-space-6);
+  --su-nav-selector-inset: 5px;
+  --su-sidebar-collapsed:  64px;
+  --su-sidebar-expanded:   248px;
+}
+
+@supports (corner-shape: squircle) {
+  :root {
+    --su-radius-continuous-xs:  var(--su-radius-squircle-xs);
+    --su-radius-continuous-sm:  var(--su-radius-squircle-sm);
+    --su-radius-continuous-md:  var(--su-radius-squircle-md);
+    --su-radius-continuous-lg:  var(--su-radius-squircle-lg);
+    --su-radius-continuous-xl:  var(--su-radius-squircle-xl);
+    --su-radius-continuous-2xl: var(--su-radius-squircle-2xl);
+  }
+}
+
+/* ── Dark Mode Semantic Overrides ── */
+:root[data-theme="dark"],
+[data-su-theme="dark"] {
+  --su-text-primary:   #f8fafc;
+  --su-text-secondary: #cbd5e1;
+  --su-text-tertiary:  #94a3b8;
+  --su-text-muted:     #64748b;
+  --su-text-disabled:  #475569;
+  --su-text-inverse:   #0f172a;
+  --su-text-brand:     #60a5fa;
+  --su-text-danger:    #f87171;
+  --su-text-success:   #34d399;
+
+  --su-bg-page:           #0b1120;
+  --su-bg-canvas:         #0f172a;
+  --su-bg-subtle:         #1e293b;
+  --su-surface-shell:     #020617;
+  --su-surface-primary:   #1e293b;
+  --su-surface-secondary: #0f172a;
+  --su-surface-elevated:  #1e293b;
+  --su-surface-overlay:   rgba(2, 6, 23, 0.65);
+  --su-surface-selected:  rgba(96, 165, 250, 0.16);
+  --su-surface-disabled:  #1e293b;
+  --su-surface-skeleton:  #1e293b;
+
+  --su-border-default:  rgba(148, 163, 184, 0.2);
+  --su-border-subtle:   rgba(148, 163, 184, 0.12);
+  --su-border-strong:   rgba(148, 163, 184, 0.35);
+
+  --su-surface-floating-bg:         linear-gradient(180deg, rgba(30, 41, 59, 0.86) 0%, rgba(15, 23, 42, 0.82) 100%);
+  --su-surface-floating-reading-bg: rgba(30, 41, 59, 0.94);
+  --su-surface-floating-border:     1px solid rgba(255, 255, 255, 0.12);
+  --su-surface-floating-highlight:  inset 0 1px 1.5px rgba(255, 255, 255, 0.12), inset 0 -2px 4px rgba(0, 0, 0, 0.25);
+  --su-surface-floating-shadow:     0 16px 36px rgba(0, 0, 0, 0.45), 0 4px 12px rgba(0, 0, 0, 0.25);
+  --su-surface-floating-toplight:   linear-gradient(180deg, rgba(255, 255, 255, 0.08), transparent 55%);
+}
+
+/* ── Opaque & Reduced-Transparency Fallbacks ── */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root {
+    --su-surface-floating-bg:         var(--su-surface-floating-opaque-bg);
+    --su-surface-floating-reading-bg: var(--su-surface-floating-opaque-bg);
+    --su-surface-floating-blur:       none;
+    --su-edge-detail-display:         none;
+    --su-edge-bottom-tint-display:    block;
+    --su-edge-tint-start:             96%;
+    --su-edge-tint-middle:            75%;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --su-surface-floating-bg:         var(--su-surface-floating-opaque-bg);
+    --su-surface-floating-reading-bg: var(--su-surface-floating-opaque-bg);
+    --su-surface-floating-blur:       none;
+    --su-edge-detail-display:         none;
+    --su-edge-bottom-tint-display:    block;
+    --su-edge-tint-start:             96%;
+    --su-edge-tint-middle:            75%;
+  }
+}
+
+:root[data-opaque-surfaces] {
+  --su-surface-floating-bg:         var(--su-surface-floating-opaque-bg);
+  --su-surface-floating-reading-bg: var(--su-surface-floating-opaque-bg);
+  --su-surface-floating-blur:       none;
+  --su-edge-detail-display:         none;
+  --su-edge-bottom-tint-display:    block;
+  --su-edge-tint-start:             96%;
+  --su-edge-tint-middle:            75%;
+}

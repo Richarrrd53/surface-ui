@@ -1,0 +1,79 @@
+/* ============================================================
+   Surface UI v0.2.0 — Motion & Easing Tokens
+   Scoped prefers-reduced-motion so Host Project elements are unaffected.
+   ============================================================ */
+
+:root {
+  /* ── Duration Tokens ── */
+  --su-motion-duration-instant:  120ms;
+  --su-motion-duration-fast:     200ms;
+  --su-motion-duration-feedback: 160ms;
+  --su-motion-duration-reveal:   280ms;
+  --su-motion-duration-base:     300ms;
+  --su-motion-header-duration:   320ms;
+  --su-motion-duration-surface:  460ms;
+  --su-motion-duration-medium:   500ms;
+  --su-motion-duration-slow:     800ms;
+  --su-motion-duration-ambient:  12s;
+
+  /* ── Easing Curve Tokens ── */
+  --su-motion-ease-standard:   cubic-bezier(0.4, 0, 0.2, 1);
+  --su-motion-ease-decelerate: cubic-bezier(0.16, 1, 0.3, 1);
+  --su-motion-ease-accelerate: cubic-bezier(0.4, 0, 1, 1);
+  --su-motion-ease-spring:     cubic-bezier(0.33, 1.53, 0.69, 0.99);
+  --su-motion-ease-anticipate: cubic-bezier(0.31, 0.01, 0.66, -0.59);
+  --su-motion-ease-jelly:      cubic-bezier(0.34, 1.56, 0.64, 1);
+  --su-motion-ease-smooth:     cubic-bezier(0.22, 1, 0.36, 1);
+  --su-motion-ease-snappy:     cubic-bezier(0.25, 1, 0.5, 1);
+  --su-motion-ease-bounce:     cubic-bezier(0.33, 1.17, 0.69, 0.99);
+
+  /* ── Organic Jelly Motion Tokens ── */
+  --su-motion-jelly-press-duration:   120ms;
+  --su-motion-jelly-release-duration: 420ms;
+  --su-motion-jelly-scale-press-x:    1.06;
+  --su-motion-jelly-scale-press-y:    0.94;
+  --su-motion-jelly-stretch-max:      1.16;
+  --su-motion-jelly-drag-x:           8px;
+  --su-motion-jelly-drag-y:           4px;
+  --su-motion-jelly-resistance:       0.2;
+
+  /* ── Semantic SVG Icon Motion Tokens ── */
+  --su-motion-icon-mechanical:  1020ms;
+  --su-motion-icon-organic:     1020ms;
+  --su-motion-icon-directional: 960ms;
+  --su-motion-icon-complex:     1320ms;
+  --su-motion-icon-reverse:     450ms;
+  --su-motion-icon-hover-delay: 60ms;
+}
+
+svg[data-im-icon] {
+  overflow: visible;
+}
+
+svg[data-im-icon] [data-im-part] {
+  transform-box: view-box;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-surface-ui],
+  [data-surface-ui] *,
+  [data-surface-ui] *::before,
+  [data-surface-ui] *::after,
+  .su-dialog-overlay,
+  .su-dialog-overlay *,
+  .surface-morph-overlay,
+  .surface-morph-overlay *,
+  .su-toast-stack,
+  .su-toast-stack *,
+  .su-sheet-overlay,
+  .su-sheet-overlay *,
+  .su-bottom-nav,
+  .su-bottom-nav *,
+  .su-shared-transition-layer,
+  .su-shared-transition-layer * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

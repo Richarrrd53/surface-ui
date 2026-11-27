@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Render Lifecycle — Keyed Incremental Updates</title>
+  <link rel="stylesheet" href="../core/tokens.css">
+  <link rel="stylesheet" href="../components/button/button.css">
+  <link rel="stylesheet" href="../components/surface-morph/surface-morph.css">
+  <style>
+    body { margin: 0; font-family: var(--su-font-body); background: var(--su-bg-page); padding: 24px; }
+    .list { display: grid; gap: 10px; max-width: 480px; margin-top: 16px; max-height: 300px; overflow-y: auto; }
+    .row { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; background: var(--su-surface-primary); border: 1px solid var(--su-border-default); border-radius: 14px; }
+  </style>
+</head>
+<body>
+  <h2>Keyed Incremental Render (Preserves Open Menu &amp; Scroll)</h2>
+  <button type="button" id="bg-sync" class="su-btn su-btn-secondary">Simulate Background SWR Sync</button>
+  <div id="list" class="list"></div>
+  <script src="../core/motion-coordinator.js"></script>
+  <script src="../core/overlay-manager.js"></script>
+  <script src="../components/surface-morph/surface-morph.js"></script>
+  <script>
+    const items = Array.from({ length: 12 }, (_, i) => ({ id: `row-${i + 1}`, title: `Scene ${i + 1}`, rev: 1 }));
+    const list = document.getElementById('list');
+    const nodes = new Map();
+
+    function reconcile(data) {
+      for (const item of data) {
+        let row = nodes.get(item.id);
+        if (!row) {
+          row = document.createElement('div');
+          row.className = 'row';
+          row.innerHTML = `<span class="t"></span><button type="button" class="su-btn su-btn-xs su-btn-secondary" data-morph-trigger>Options</button>`;
+          const btn = row.querySelector('button');
+          btn.onclick = () => {
+            const c = document.createElement('div');
+            c.innerHTML = `<button type="button" class="morph-item">Action for ${item.id}</button>`;
+            SurfaceUI.SurfaceMorph.open(btn, { width: 180, content: c });
+          };
+          nodes.set(item.id, row);
+          list.appendChild(row);
+        }
+        row.querySelector('.t').textContent = `${item.title} (rev ${item.rev})`;
+      }
+    }
+    reconcile(items);
+    document.getElementById('bg-sync').onclick = () => {
+      items[0].rev++;
+      reconcile(items); // Preserves DOM identity of open trigger & scrollTop
+    };
+  </script>
+</body>
+</html>

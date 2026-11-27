@@ -1,0 +1,57 @@
+/* ============================================================
+   Surface UI — Surface & Acrylic Material System
+   Decoupled from interaction/morph geometry so any component
+   can swap between solid, translucent, acrylic, or elevated surfaces.
+   ============================================================ */
+
+.su-surface-solid {
+  background: var(--su-surface-primary);
+  border: 1px solid var(--su-border-default);
+  box-shadow: var(--su-elevation-1);
+  box-sizing: border-box;
+}
+
+.su-surface-elevated {
+  background: var(--su-surface-elevated);
+  border: 1px solid var(--su-border-subtle);
+  box-shadow: var(--su-elevation-3);
+  box-sizing: border-box;
+}
+
+.su-surface-translucent {
+  background: var(--su-surface-floating-reading-bg);
+  border: var(--su-surface-floating-border);
+  box-shadow: var(--su-elevation-2);
+  box-sizing: border-box;
+}
+
+.su-surface-acrylic,
+.su-surface-floating,
+.matte-acrylic {
+  position: relative;
+  background: var(--su-surface-floating-bg);
+  backdrop-filter: var(--su-surface-floating-blur);
+  -webkit-backdrop-filter: var(--su-surface-floating-blur);
+  border: var(--su-surface-floating-border);
+  box-shadow: var(--su-surface-floating-shadow);
+  box-sizing: border-box;
+}
+
+.su-surface-acrylic::before,
+.su-surface-floating::before,
+.matte-acrylic::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: var(--su-surface-floating-highlight);
+  pointer-events: none;
+}
+
+.su-scrim {
+  position: fixed;
+  inset: 0;
+  background: var(--su-surface-overlay);
+  pointer-events: auto;
+  contain: strict;
+}

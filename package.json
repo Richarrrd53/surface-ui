@@ -1,0 +1,17 @@
+{
+  "name": "surface-ui",
+  "version": "0.2.0",
+  "description": "Interfaces in motion. A modular native web design and motion system for AI coding agents.",
+  "private": true,
+  "license": "UNLICENSED",
+  "scripts": {
+    "validate": "node scripts/validate-components.js",
+    "test": "node --test tests/unit/*.test.js tests/integration/*.test.js",
+    "test:browser": "node scripts/run-browser-tests.js",
+    "package": "node scripts/package-skill.js --verify-unpack",
+    "ci": "npm run validate && npm test && npm run test:browser && npm run package"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

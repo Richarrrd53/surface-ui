@@ -1,0 +1,162 @@
+/* ============================================================
+   Surface UI — Floating Tactile Bottom Navigation
+   Capsule shell, dynamic-width indicator, inverse mask track,
+   optional center action slot, compact scroll mode & safe area.
+   ============================================================ */
+
+.su-bottom-nav {
+  position: fixed;
+  left: var(--su-space-4, 16px);
+  right: var(--su-space-4, 16px);
+  bottom: calc(var(--su-nav-offset, 24px) + env(safe-area-inset-bottom, 0px));
+  max-width: 440px;
+  margin: 0 auto;
+  height: var(--su-nav-height, 64px);
+  background: var(--su-surface-floating-bg);
+  backdrop-filter: var(--su-surface-floating-blur);
+  -webkit-backdrop-filter: var(--su-surface-floating-blur);
+  border: var(--su-surface-floating-border);
+  border-radius: var(--su-radius-pill, 999px);
+  box-shadow: var(--su-surface-floating-shadow);
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  z-index: var(--su-layer-nav, 200);
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+  transform-origin: center center;
+  transition: translate 380ms var(--su-motion-ease-standard),
+              scale 320ms var(--su-motion-ease-standard),
+              opacity 320ms ease;
+}
+
+.su-bottom-nav.is-compact {
+  scale: 0.9;
+}
+
+.su-bottom-nav.is-hidden {
+  translate: 0 calc(100% + var(--su-nav-offset, 24px) + env(safe-area-inset-bottom, 0px) + 48px);
+  pointer-events: none;
+}
+
+.su-bottom-nav::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--su-surface-floating-toplight);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.su-bottom-nav__indicator {
+  position: absolute;
+  left: 0;
+  top: var(--su-nav-selector-inset, 5px);
+  height: calc(100% - (var(--su-nav-selector-inset, 5px) * 2));
+  width: var(--su-nav-selector-width, 72px);
+  background: var(--su-surface-primary, #ffffff);
+  border-radius: var(--su-radius-pill, 999px);
+  box-shadow: var(--su-elevation-1);
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0;
+  transform-origin: center center;
+  transition: opacity 180ms ease;
+}
+
+.su-bottom-nav__indicator.is-active {
+  opacity: 1;
+}
+
+.su-bottom-nav__track {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  width: 100%;
+  height: 100%;
+  padding: 0 10px;
+  box-sizing: border-box;
+}
+
+.su-bottom-nav__track--base {
+  position: relative;
+  z-index: 2;
+}
+
+.su-bottom-nav__track--focus {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  clip-path: var(--su-nav-clip-path, inset(0 100% 0 0 round 999px));
+  -webkit-clip-path: var(--su-nav-clip-path, inset(0 100% 0 0 round 999px));
+}
+
+.su-bottom-nav__track--focus .su-bottom-nav__item {
+  color: var(--su-action-primary, #2563eb);
+  pointer-events: none;
+}
+
+.su-bottom-nav__item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  flex: 1 1 0;
+  min-width: 0;
+  height: 100%;
+  background: transparent;
+  border: 0;
+  outline: none;
+  text-decoration: none;
+  color: var(--su-text-secondary);
+  font-family: var(--su-font-body);
+  font-size: 11px;
+  font-weight: var(--su-weight-semibold, 600);
+  cursor: pointer;
+  padding: 0;
+}
+
+.su-bottom-nav__item:focus-visible {
+  outline: var(--su-focus-ring-width) solid var(--su-focus-ring-color);
+  outline-offset: -4px;
+  border-radius: var(--su-radius-pill, 999px);
+}
+
+.su-bottom-nav__center-action {
+  flex: 0 0 58px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 4;
+}
+
+.su-bottom-nav__center-btn {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: var(--su-surface-floating-border);
+  background: var(--su-btn-primary-bg);
+  color: var(--su-white);
+  box-shadow: var(--su-elevation-3);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transform: translateY(-10px);
+  transition: transform 200ms var(--su-motion-ease-spring);
+}
+
+.su-bottom-nav__center-btn:active {
+  transform: translateY(-10px) scale(0.93);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .su-bottom-nav,
+  .su-bottom-nav__indicator,
+  .su-bottom-nav__center-btn { transition: none; }
+}

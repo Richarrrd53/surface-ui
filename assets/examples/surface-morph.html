@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Surface Morph — Standalone Example</title>
+  <link rel="stylesheet" href="../core/tokens.css">
+  <link rel="stylesheet" href="../components/button/button.css">
+  <link rel="stylesheet" href="../components/surface-morph/surface-morph.css">
+  <style>
+    body { margin: 0; font-family: var(--su-font-body); background: var(--su-bg-page); color: var(--su-text-primary); padding: 24px; }
+    .demo-row { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; min-height: 75vh; flex-direction: column; }
+    .pair { display: flex; gap: 16px; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+  <div class="demo-row">
+    <div class="pair">
+      <button type="button" class="su-btn su-btn-icon su-btn-secondary" data-morph-trigger data-morph-align="start" aria-label="Icon Menu">&vellip;</button>
+      <button type="button" class="su-btn su-btn-primary" data-morph-trigger data-morph-align="center">Standard Capsule Trigger</button>
+      <button type="button" class="su-btn su-btn-secondary" style="width:200px" data-morph-trigger data-morph-align="end">Wide Trigger</button>
+    </div>
+    <div class="pair">
+      <button type="button" class="su-btn su-btn-primary" data-morph-trigger data-morph-align="center">Bottom Upward Morph</button>
+    </div>
+  </div>
+  <script src="../core/motion-coordinator.js"></script>
+  <script src="../core/overlay-manager.js"></script>
+  <script src="../components/icon-motion/icon-motion.js"></script>
+  <script src="../components/surface-morph/surface-morph.js"></script>
+  <script>
+    document.querySelectorAll('[data-morph-trigger]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const content = document.createElement('div');
+        content.innerHTML = `
+          <button type="button" class="morph-item">Edit Details</button>
+          <button type="button" class="morph-item" data-sub>More Actions <span class="morph-item-chevron">&rsaquo;</span></button>
+          <div class="morph-divider"></div>
+          <button type="button" class="morph-item danger">Delete</button>
+        `;
+        const h = window.SurfaceMorph.open(btn, { width: 220, content });
+        content.querySelector('[data-sub]').addEventListener('click', (e) => {
+          const sub = document.createElement('div');
+          sub.className = 'submenu-inner';
+          sub.innerHTML = `
+            <button type="button" class="morph-item submenu-option" data-back>&lsaquo; Back</button>
+            <button type="button" class="morph-item submenu-option">Duplicate</button>
+            <button type="button" class="morph-item submenu-option">Share Link</button>
+          `;
+          sub.querySelector('[data-back]').addEventListener('click', () => window.SurfaceMorph.closeSubmenu());
+          window.SurfaceMorph.openSubmenu(e.currentTarget, { content: sub });
+        });
+        content.querySelector('.danger').addEventListener('click', () => h?.close('action'));
+      });
+    });
+  </script>
+</body>
+</html>

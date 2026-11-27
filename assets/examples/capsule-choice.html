@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Capsule Choice &amp; Segmented Control</title>
+  <link rel="stylesheet" href="../core/tokens.css">
+  <link rel="stylesheet" href="../components/capsule-choice/capsule-choice.css">
+  <style>body { margin: 0; font-family: var(--su-font-body); background: var(--su-bg-page); padding: 32px; display: grid; gap: 16px; justify-items: start; }</style>
+</head>
+<body>
+  <div id="seg" class="su-segmented">
+    <div class="su-segmented__indicator"></div>
+    <button type="button" class="su-segmented__option" data-choice-option data-value="all" aria-checked="true">All</button>
+    <button type="button" class="su-segmented__option" data-choice-option data-value="active">Active Projects</button>
+    <button type="button" class="su-segmented__option" data-choice-option data-value="archived">Archived</button>
+  </div>
+  <div id="out">Selected: all</div>
+  <script src="../components/capsule-choice/capsule-choice.js"></script>
+  <script>
+    ChoiceGroup.mount(document.getElementById('seg'), { onChange: (v) => { document.getElementById('out').textContent = `Selected: ${v}`; } });
+  </script>
+</body>
+</html>

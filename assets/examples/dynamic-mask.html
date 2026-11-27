@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dynamic Mask (Vertical &amp; Horizontal) — Standalone Example</title>
+  <link rel="stylesheet" href="../core/tokens.css">
+  <link rel="stylesheet" href="../components/dynamic-mask/dynamic-mask.css">
+  <style>
+    body { margin: 0; font-family: var(--su-font-body); background: var(--su-bg-page); padding: 24px; display: grid; gap: 24px; }
+    .v-list { height: 220px; border: 1px solid var(--su-border-default); border-radius: 16px; padding: 12px; background: var(--su-surface-primary); }
+    .h-list { display: flex; gap: 12px; padding: 12px; border: 1px solid var(--su-border-default); border-radius: 16px; background: var(--su-surface-primary); }
+    .pill { flex: 0 0 auto; padding: 10px 20px; border-radius: 999px; background: var(--su-bg-subtle); font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div><h3>Vertical Dynamic Mask</h3><div id="vmask" class="v-list su-scroll-mask" data-mask-size="36"></div></div>
+  <div><h3>Horizontal Dynamic Mask</h3><div id="hmask" class="h-list su-scroll-mask" data-mask-direction="horizontal" data-mask-size="40"></div></div>
+  <script src="../components/dynamic-mask/dynamic-mask.js"></script>
+  <script>
+    const v = document.getElementById('vmask');
+    for (let i = 1; i <= 20; i++) v.innerHTML += `<p>Scrollable row ${i}</p>`;
+    const h = document.getElementById('hmask');
+    for (let i = 1; i <= 16; i++) h.innerHTML += `<div class="pill">Chip ${i}</div>`;
+    SurfaceUI.DynamicMask.attach(v);
+    SurfaceUI.DynamicMask.attach(h);
+  </script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portability Test — Custom Brand Host</title>
+  <style>
+    /* Host site defines its own palette, typography, and layout */
+    body { margin: 0; font-family: Georgia, serif; background: #fffbeb; color: #451a03; padding: 32px; }
+    .host-header { font-size: 24px; margin-bottom: 16px; border-bottom: 2px solid #f59e0b; padding-bottom: 8px; }
+    :root { --su-action-primary: #b45309; --su-action-primary-hover: #92400e; --su-border-selected: #b45309; }
+  </style>
+  <link rel="stylesheet" href="../../assets/core/tokens.min.css">
+  <link rel="stylesheet" href="../../assets/components/surface-morph/surface-morph.css">
+  <link rel="stylesheet" href="../../assets/components/dialog/dialog.css">
+</head>
+<body>
+  <header class="host-header">Independent Host App (Zero StoryboardAI Shell)</header>
+  <button type="button" id="host-morph-btn" data-morph-trigger>Host Morph</button>
+  <button type="button" id="host-dlg-btn">Host Dialog</button>
+  <script src="../../assets/core/motion-coordinator.js"></script>
+  <script src="../../assets/core/overlay-manager.js"></script>
+  <script src="../../assets/components/surface-morph/surface-morph.js"></script>
+  <script src="../../assets/components/dialog/dialog.js"></script>
+  <script>
+    document.getElementById('host-morph-btn').onclick = () => {
+      const c = document.createElement('div');
+      c.innerHTML = '<button type="button" class="morph-item">Portable Action</button>';
+      window.SurfaceMorph.open(document.getElementById('host-morph-btn'), { width: 200, content: c });
+    };
+    document.getElementById('host-dlg-btn').onclick = () => {
+      window.DialogService.alert({ title: 'Portable Dialog', description: 'Works without App Shell.' });
+    };
+  </script>
+</body>
+</html>

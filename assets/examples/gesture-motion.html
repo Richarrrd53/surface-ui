@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gesture Motion — Standalone Example</title>
+  <link rel="stylesheet" href="../core/tokens.css">
+  <link rel="stylesheet" href="../components/continuous-corners/continuous-corners.css">
+  <style>
+    body { margin: 0; font-family: var(--su-font-body); background: var(--su-bg-page); min-height: 100dvh; display: grid; place-items: center; }
+    .puck { width: 140px; height: 64px; border-radius: 999px; background: var(--su-action-primary); color: #fff; display: grid; place-items: center; font-weight: 700; cursor: grab; touch-action: none; user-select: none; box-shadow: var(--su-elevation-3); }
+  </style>
+</head>
+<body>
+  <div id="puck" class="puck">Drag Me</div>
+  <script src="../components/gesture-motion/gesture-motion.js"></script>
+  <script>
+    const puck = document.getElementById('puck');
+    let springAnim = null;
+    window.GestureMotion.track(puck, {
+      onStart() { springAnim?.cancel(); },
+      onMove({ dx, dy, event }) {
+        if (event.cancelable) event.preventDefault();
+        const x = GestureMotion.rubberBand(dx, 90, 0.4);
+        const y = GestureMotion.rubberBand(dy, 90, 0.4);
+        puck.style.transform = `translate3d(${x}px, ${y}px, 0) scale(1.04)`;
+      },
+      onEnd({ dx, dy, vx, vy }) {
+        const x = GestureMotion.rubberBand(dx, 90, 0.4);
+        const y = GestureMotion.rubberBand(dy, 90, 0.4);
+        springAnim = GestureMotion.spring({ x, y, s: 1.04 }, { x: 0, y: 0, s: 1 }, {
+          stiffness: 240, damping: 20, velocity: { x: vx * 0.2, y: vy * 0.2 },
+          onUpdate: (st) => { puck.style.transform = `translate3d(${st.x}px, ${st.y}px, 0) scale(${st.s})`; }
+        });
+      }
+    });
+  </script>
+</body>
+</html>

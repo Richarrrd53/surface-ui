@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menu System — Standalone Example</title>
+  <link rel="stylesheet" href="../core/tokens.css">
+  <link rel="stylesheet" href="../components/button/button.css">
+  <link rel="stylesheet" href="../components/menu/menu.css">
+  <style>body { margin: 0; font-family: var(--su-font-body); background: var(--su-bg-page); padding: 32px; }</style>
+</head>
+<body>
+  <button type="button" id="btn" class="su-btn su-btn-secondary">Open Lightweight Menu</button>
+  <script src="../core/overlay-manager.js"></script>
+  <script src="../components/menu/menu.js"></script>
+  <script>
+    document.getElementById('btn').onclick = (e) => {
+      const c = document.createElement('div');
+      c.innerHTML = `<button class="su-menu-item">Rename</button><button class="su-menu-item">Duplicate</button><div class="su-menu-divider"></div><button class="su-menu-item" data-danger="true">Delete</button>`;
+      MenuSystem.open(e.currentTarget, { content: c });
+    };
+  </script>
+</body>
+</html>
